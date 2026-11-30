@@ -1,6 +1,7 @@
 # Table of contents
 
 - [API](#api)
+  - [VRPI-8X-000124 Enabling STRICT_SERVLET_COMPLIANCE breaks Diagnostic and Audit Events](#vrpi-8x-000124-enabling-strict_servlet_compliance-breaks-diagnostic-and-audit-events)
 - [Application](#application)
 - [Apache](#apache)
 - [Casa](#casa)
@@ -31,6 +32,53 @@ Please check the [open](https://github.com/vmware/dod-compliance-and-automation/
 # Table of contents  
 
 ## API
+
+### [VRPI-8X-000124] Enabling STRICT_SERVLET_COMPLIANCE breaks Diagnostic and Audit Events
+
+Related issue: None
+
+Setting "org.apache.catalina.STRICT_SERVLET_COMPLIANCE=true" in the API service's catalina.properties file has been reported to cause the Diagnostic and Audit Events functions in Aria Operations to stop working. The report was against later versions of Aria Operations 8.18 using the v1r4 content. Reverting the setting (or removing the STIG configuration) restored normal function. The setting changes the default handling of several Tomcat cookie and session behaviors, which may be incompatible with these features. The control's own discussion also warns that this setting "may break some systems".
+
+**It is recommended that this control not be applied.** If it was already applied, revert it as described below.
+
+**Workaround:**
+
+- Do not apply the control. Utilize the waiver process to remove the control from the audit scope.
+- If utilizing InSpec, use the "skip_control" directive in the wrapper profile (do not edit the control file itself):
+  - In the file "aria/operations/8.x/v1r4-srg/inspec/vmware-aria-operations-8x-stig-inspec-baseline/controls/wrapper.rb"
+  - Change the line `include_controls 'api'` to an `include_controls` block that skips the control, instructing InSpec to skip it when performing the audit:
+
+    ```ruby
+    include_controls 'apache'
+    include_controls 'api' do
+      # STRICT_SERVLET_COMPLIANCE breaks Diagnostic and Audit Events
+      skip_control 'VRPI-8X-000124'
+    end
+    include_controls 'casa'
+    include_controls 'vpostgres'
+    include_controls 'ui'
+    include_controls 'application'
+    ```
+
+- Alternatively, if utilizing InSpec, use a waiver file so that no profile content is modified:
+  - Create a file named "waivers.yml" containing:
+
+    ```yaml
+    VRPI-8X-000124:
+      run: false
+      justification: "STRICT_SERVLET_COMPLIANCE breaks Diagnostic and Audit Events in Aria Operations."
+    ```
+
+  - Pass it when running the scan, for example:
+
+    ```bash
+    cinc-auditor exec vmware-aria-operations-8x-stig-inspec-baseline --waiver-file waivers.yml ...
+    ```
+- If utilizing Ansible for remediation, skip the control by running the playbook with "--skip-tags VRPI-8X-000124".
+- If the control was already applied:
+  - Open "/usr/lib/vmware-vcops/tomcat-enterprise/conf/catalina.properties" and remove the "org.apache.catalina.STRICT_SERVLET_COMPLIANCE=true" line (or set it to "false").
+  - Restart the service with the following command:
+    - systemctl restart api.service
 
 ## Application
 
