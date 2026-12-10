@@ -17,6 +17,9 @@
 #### Virtual Machine
 - VMware_Cloud_Foundation_vSphere_VM_9.X_STIG_InSpec_Runner.ps1 - Added the optional WaiverFile parameter to apply an InSpec waiver file during the audit
 
+#### Helpers Module
+- VMware.VCF.STIG.Helpers - Updated to 1.0.2; the startup log message now uses [System.Environment]::MachineName and UserName (with an Unknown fallback) instead of OS-specific environment variables
+
 
 ## [9.x STIG Readiness Guide] (2026-09-03)
 
