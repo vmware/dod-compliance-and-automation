@@ -11,7 +11,7 @@ This repository represents a collection of Powershell/PowerCLI scripts that perf
 ## Requirements
 Minimum Versions
 - VCF PowerCLI               : `9.0.0.0`
-- VMware.VCF.STIG.Helpers    : `1.0.1`
+- VMware.VCF.STIG.Helpers    : `1.0.2`
 - Powershell                 : `5.1`
 - Powershell Core            : `7.3.4`
 
