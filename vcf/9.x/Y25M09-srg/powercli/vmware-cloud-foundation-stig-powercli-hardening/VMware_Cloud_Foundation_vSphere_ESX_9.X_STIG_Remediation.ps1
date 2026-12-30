@@ -846,7 +846,7 @@ Catch{
 # VCFE-9X-000066 Password Max Days
 Try{
 	$STIGID = "VCFE-9X-000066"
-	$Title = "The ESX host must disable Inter-Virtual Machine (VM) Transparent Page Sharing."
+	$Title = "The ESX host must set a timeout to automatically end idle shell sessions after fifteen minutes."
   If($rulesenabled.VCFE9X000066){
     Write-Message -Level "INFO" -Message "Remediating STIG ID: $STIGID with Title: $Title"
     If($RevertToDefault -eq $false){

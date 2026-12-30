@@ -1749,11 +1749,11 @@ Try{
       }Else{
         ForEach($switch in $dvs){
           If($switch.LinkDiscoveryProtocolOperation -ne $defaultsettings.dvsDiscoveryProtocolOperation){
-            Write-Message -Level "CHANGED" -Message "Disabling discovery protocol operation on Distributed Switch: $($switch.name) on vCenter: $vcenter."
+            Write-Message -Level "CHANGED" -Message "Setting discovery protocol operation to $($defaultsettings.dvsDiscoveryProtocolOperation) on Distributed Switch: $($switch.name) on vCenter: $vcenter."
             $switch | Set-VDSwitch -LinkDiscoveryProtocolOperation $defaultsettings.dvsDiscoveryProtocolOperation | Out-Null
             $changedcount++
           }Else{
-            Write-Message -Level "PASS" -Message "Discovery protocol operation disabled on Distributed Switch: $($switch.name) on vCenter: $vcenter."
+            Write-Message -Level "PASS" -Message "Discovery protocol operation set to $($defaultsettings.dvsDiscoveryProtocolOperation) on Distributed Switch: $($switch.name) on vCenter: $vcenter."
             $unchangedcount++
           }
         }
@@ -1936,9 +1936,11 @@ Try{
             $spec.Policy.SecurityPolicyOverrideAllowed = $False
             $spec.Policy.IpfixOverrideAllowed = $False
             $spec.Policy.MacManagementOverrideAllowed = $False
+            $spec.Policy.BlockOverrideAllowed = $True
             $spec.Policy.ShapingOverrideAllowed = $False
             $spec.Policy.VendorConfigOverrideAllowed = $False
             $spec.Policy.LivePortMovingAllowed = $False
+            $spec.Policy.PortConfigResetAtDisconnect = $True
             $spec.Policy.NetworkResourcePoolOverrideAllowed = $False
             $spec.Policy.TrafficFilterOverrideAllowed = $False
             $pgview.ReconfigureDVPortgroup_Task($spec) | Out-Null
@@ -2030,9 +2032,11 @@ Try{
             $spec.Policy.SecurityPolicyOverrideAllowed = $False
             $spec.Policy.IpfixOverrideAllowed = $False
             $spec.Policy.MacManagementOverrideAllowed = $False
+            $spec.Policy.BlockOverrideAllowed = $True
             $spec.Policy.ShapingOverrideAllowed = $False
             $spec.Policy.VendorConfigOverrideAllowed = $False
             $spec.Policy.LivePortMovingAllowed = $False
+            $spec.Policy.PortConfigResetAtDisconnect = $True
             $spec.Policy.NetworkResourcePoolOverrideAllowed = $False
             $spec.Policy.TrafficFilterOverrideAllowed = $False
             $pgview.ReconfigureDVPortgroup_Task($spec) | Out-Null
