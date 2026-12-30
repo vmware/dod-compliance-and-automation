@@ -74,7 +74,7 @@ $stigsettings = [ordered]@{
   vimPasswordExpirationInDays    = @{"VirtualCenter.VimPasswordExpirationInDays" = 10} # VCFA-9X-000328
   sendEventsSyslog               = @{"vpxd.event.syslog.enabled" = "true"} # VCFA-9X-000329
   eventMaxAge                    = @{"event.maxAge" = "30"} # VCFA-9X-000334
-  taskMaxAge                     = @{"event.maxAge" = "30"} # VCFA-9X-000334
+  taskMaxAge                     = @{"task.maxAge" = "30"} # VCFA-9X-000334
   dvsDiscoveryProtocolOperation  = "Disabled" # VCFE-9X-000339
   vpxdPassLength                 = @{"config.vpxd.hostPasswordLength" = "32"} # VCFA-9X-000344
   macLearning                    = $false # VCFE-9X-000345
@@ -103,7 +103,7 @@ $defaultsettings = [ordered]@{
   allowedBashAdminUsers          = @("Administrator") # VCFA-9X-000333
   allowedBashAdminGroups         = @() # VCFA-9X-000333
   eventMaxAge                    = @{"event.maxAge" = "30"} # VCFA-9X-000334
-  taskMaxAge                     = @{"event.maxAge" = "30"} # VCFA-9X-000334
+  taskMaxAge                     = @{"task.maxAge" = "30"} # VCFA-9X-000334
   dvsDiscoveryProtocolOperation  = "Listen" # VCFE-9X-000339
   vpxdPassLength                 = @{"config.vpxd.hostPasswordLength" = "32"} # VCFA-9X-000344
   macLearning                    = $false # VCFE-9X-000345
