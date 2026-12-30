@@ -213,7 +213,7 @@ Try{
       Get-SsoLockoutPolicy -OutVariable ssolockpolicies | Out-Null
       If($ssolockpolicies.MaxFailedAttempts -ne $stigsettings.ssoMaxFailedAttempts -or
          $ssolockpolicies.FailedAttemptIntervalSec -ne $stigsettings.ssoFailedAttemptIntSec){
-        Write-Message -Level "CHANGED" -Message "SSO lockout policy updated to MaxFailedAttempts: $($ssolockpolicies.MaxFailedAttempts) and FailedAttemptIntervalSec: $($ssolockpolicies.FailedAttemptIntervalSec) on vCenter: $vcenter."
+        Write-Message -Level "CHANGED" -Message "SSO lockout policy updated to MaxFailedAttempts: $($stigsettings.ssoMaxFailedAttempts) and FailedAttemptIntervalSec: $($stigsettings.ssoFailedAttemptIntSec) on vCenter: $vcenter."
         $ssolockpolicies | Set-SsoLockoutPolicy -MaxFailedAttempts $stigsettings.ssoMaxFailedAttempts -FailedAttemptIntervalSec $stigsettings.ssoFailedAttemptIntSec | Out-Null
         $changedcount++
       }Else{
@@ -225,7 +225,7 @@ Try{
       Get-SsoLockoutPolicy -OutVariable ssolockpolicies | Out-Null
       If($ssolockpolicies.MaxFailedAttempts -ne $defaultsettings.ssoMaxFailedAttempts -or
          $ssolockpolicies.FailedAttemptIntervalSec -ne $defaultsettings.ssoFailedAttemptIntSec){
-        Write-Message -Level "CHANGED" -Message "SSO lockout policy updated to MaxFailedAttempts: $($ssolockpolicies.MaxFailedAttempts) and FailedAttemptIntervalSec: $($ssolockpolicies.FailedAttemptIntervalSec) on vCenter: $vcenter."
+        Write-Message -Level "CHANGED" -Message "SSO lockout policy updated to MaxFailedAttempts: $($defaultsettings.ssoMaxFailedAttempts) and FailedAttemptIntervalSec: $($defaultsettings.ssoFailedAttemptIntSec) on vCenter: $vcenter."
         $ssolockpolicies | Set-SsoLockoutPolicy -MaxFailedAttempts $defaultsettings.ssoMaxFailedAttempts -FailedAttemptIntervalSec $defaultsettings.ssoFailedAttemptIntSec | Out-Null
         $changedcount++
       }Else{
