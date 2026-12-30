@@ -10,6 +10,7 @@
 - VCFE-9X-000239 - Changed the esxAdminsGroup environment variable to a hashtable to match how the script reads it
 - VCFV-9X-000209 - Corrected the Fault Tolerance encryption property and variable names, and the revert to default workflow now compares against the default Fault Tolerance encryption setting
 - Added VMware.vSphere.SsoAdmin 1.4.0 to the minimum requirements in README.md and the vCenter remediation script
+- Corrected the error output in the vCenter and VM remediation scripts, which referenced an undefined $vmhost variable instead of the vCenter or VM name
 
 ## [VCF 9.x PowerCLI Hardening] (2026-11-20)
 

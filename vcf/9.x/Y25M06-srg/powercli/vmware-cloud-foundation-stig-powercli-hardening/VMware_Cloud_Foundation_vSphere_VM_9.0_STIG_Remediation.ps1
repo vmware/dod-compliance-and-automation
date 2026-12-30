@@ -281,7 +281,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -343,7 +343,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -405,7 +405,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -467,7 +467,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -529,7 +529,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -593,7 +593,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -655,7 +655,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -717,7 +717,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -779,7 +779,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -827,7 +827,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -874,7 +874,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -936,7 +936,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -998,7 +998,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -1050,7 +1050,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -1100,7 +1100,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -1162,7 +1162,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -1224,7 +1224,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -1276,7 +1276,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -1334,7 +1334,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -1406,7 +1406,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -1466,7 +1466,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -1548,7 +1548,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -1630,7 +1630,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -1700,7 +1700,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
@@ -1772,7 +1772,7 @@ Try{
   }
 }
 Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
+  Write-Message -Level "ERROR" -Message "Failed to remediate rule on VM: $($vm.name). STIG ID:$STIGID Title: $Title"
   Write-Message -Level "ERROR" -Message $_.Exception
   $failedcount++
 }
