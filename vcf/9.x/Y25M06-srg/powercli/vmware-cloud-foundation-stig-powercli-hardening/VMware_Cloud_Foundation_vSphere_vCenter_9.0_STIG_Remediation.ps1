@@ -553,7 +553,8 @@ Try{
       }
     }
     Else {
-
+      Write-Message -Level "SKIPPED" -Message "This rule must be reverted to default manually."
+      $skipcount++
     }
   }
   Else{
@@ -758,38 +759,54 @@ Try{
   If($rulesenabled.VCFA9X000270){
     Write-Message -Level "INFO" -Message "Remediating STIG ID: $STIGID with Title: $Title"
     If($RevertToDefault -eq $false){
-      If((Get-SsoPersonUser -Domain $envstigsettings.ssoDomain -Name "krbtgt/VSPHERE.LOCAL").Disabled -eq $true){
+      $user = Get-SsoPersonUser -Domain $envstigsettings.ssoDomain -Name "krbtgt/VSPHERE.LOCAL"
+      If($null -eq $user){
+        Write-Message -Level "PASS" -Message "User: krbtgt/VSPHERE.LOCAL does not exist on vCenter: $vcenter."
+        $unchangedcount++
+      }ElseIf($user.Disabled -eq $true){
         Write-Message -Level "PASS" -Message "User: krbtgt/VSPHERE.LOCAL is already disabled on vCenter: $vcenter."
         $unchangedcount++
       }Else{
         Write-Message -Level "CHANGED" -Message "Disabling user: krbtgt/VSPHERE.LOCAL on vCenter: $vcenter."
-        Get-SsoPersonUser -Domain $envstigsettings.ssoDomain -Name "krbtgt/VSPHERE.LOCAL" | Set-SsoPersonUser -Enable $false | Out-Null
+        $user | Set-SsoPersonUser -Enable $false | Out-Null
         $changedcount++
       }
-      If((Get-SsoPersonUser -Domain $envstigsettings.ssoDomain -Name "K/M").Disabled -eq $true){
+      $user = Get-SsoPersonUser -Domain $envstigsettings.ssoDomain -Name "K/M"
+      If($null -eq $user){
+        Write-Message -Level "PASS" -Message "User: K/M does not exist on vCenter: $vcenter."
+        $unchangedcount++
+      }ElseIf($user.Disabled -eq $true){
         Write-Message -Level "PASS" -Message "User: K/M is already disabled on vCenter: $vcenter."
         $unchangedcount++
       }Else{
         Write-Message -Level "CHANGED" -Message "Disabling user: K/M on vCenter: $vcenter."
-        Get-SsoPersonUser -Domain $envstigsettings.ssoDomain -Name "K/M" | Set-SsoPersonUser -Enable $false | Out-Null
+        $user | Set-SsoPersonUser -Enable $false | Out-Null
         $changedcount++
       }
     }
     Else {
-      If((Get-SsoPersonUser -Domain $envstigsettings.ssoDomain -Name "krbtgt/VSPHERE.LOCAL").Disabled -eq $false){
+      $user = Get-SsoPersonUser -Domain $envstigsettings.ssoDomain -Name "krbtgt/VSPHERE.LOCAL"
+      If($null -eq $user){
+        Write-Message -Level "PASS" -Message "User: krbtgt/VSPHERE.LOCAL does not exist on vCenter: $vcenter."
+        $unchangedcount++
+      }ElseIf($user.Disabled -eq $false){
         Write-Message -Level "PASS" -Message "User: krbtgt/VSPHERE.LOCAL is already enabled on vCenter: $vcenter."
         $unchangedcount++
       }Else{
         Write-Message -Level "CHANGED" -Message "Enabling user: krbtgt/VSPHERE.LOCAL on vCenter: $vcenter."
-        Get-SsoPersonUser -Domain $envstigsettings.ssoDomain -Name "krbtgt/VSPHERE.LOCAL" | Set-SsoPersonUser -Enable $true | Out-Null
+        $user | Set-SsoPersonUser -Enable $true | Out-Null
         $changedcount++
       }
-      If((Get-SsoPersonUser -Domain $envstigsettings.ssoDomain -Name "K/M").Disabled -eq $false){
+      $user = Get-SsoPersonUser -Domain $envstigsettings.ssoDomain -Name "K/M"
+      If($null -eq $user){
+        Write-Message -Level "PASS" -Message "User: K/M does not exist on vCenter: $vcenter."
+        $unchangedcount++
+      }ElseIf($user.Disabled -eq $false){
         Write-Message -Level "PASS" -Message "User: K/M is already enabled on vCenter: $vcenter."
         $unchangedcount++
       }Else{
         Write-Message -Level "CHANGED" -Message "Enabling user: K/M on vCenter: $vcenter."
-        Get-SsoPersonUser -Domain $envstigsettings.ssoDomain -Name "K/M" | Set-SsoPersonUser -Enable $true | Out-Null
+        $user | Set-SsoPersonUser -Enable $true | Out-Null
         $changedcount++
       }
     }
@@ -2165,7 +2182,7 @@ Try{
       }
       Else{
         ForEach($pg in $dvpg){
-          If($pg.ExtensionData.Config.DefaultPortConfig.MacManagementPolicy.MacLearningPolicy.Enabled -eq $defaultsettings.macLearning){
+          If($pg.ExtensionData.Config.DefaultPortConfig.MacManagementPolicy.MacLearningPolicy.Enabled -ne $defaultsettings.macLearning){
             Write-Message -Level "CHANGED" -Message "Updating MAC learning on port group: $($pg.name) on vCenter: $vcenter."
             $pgview = $pg | Get-View
             $spec = New-Object VMware.Vim.DVPortgroupConfigSpec

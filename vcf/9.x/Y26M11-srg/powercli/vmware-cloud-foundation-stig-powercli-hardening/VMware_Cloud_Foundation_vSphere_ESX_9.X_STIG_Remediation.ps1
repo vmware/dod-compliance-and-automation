@@ -1186,7 +1186,7 @@ Try{
     If($RevertToDefault -eq $false){
       ForEach($vmhost in $vmhosts){
         $name = $stigsettings.auditRecordRemote.Keys
-        $value = [string]$stigsettings.auditRecordRemote.Values
+        $value = [System.Convert]::ToBoolean([String]$stigsettings.auditRecordRemote.Values)
         ## Checking to see if current setting exists
         If($asetting = $vmhost | Get-AdvancedSetting -Name $name -ErrorAction Stop){
           If($asetting.value -eq $value){
@@ -1209,7 +1209,7 @@ Try{
     Else {
       ForEach($vmhost in $vmhosts){
         $name = $defaultsettings.auditRecordRemote.Keys
-        $value = [string]$defaultsettings.auditRecordRemote.Values
+        $value = [System.Convert]::ToBoolean([String]$defaultsettings.auditRecordRemote.Values)
         ## Checking to see if current setting exists
         If($asetting = $vmhost | Get-AdvancedSetting -Name $name -ErrorAction Stop){
           If($asetting.value -eq $value){
@@ -3520,7 +3520,7 @@ Try{
     If($RevertToDefault -eq $false){
       ForEach($vmhost in $vmhosts){
         $name = $stigsettings.syslogCertStrict.Keys
-        $value = [string]$stigsettings.syslogCertStrict.Values
+        $value = [System.Convert]::ToBoolean([String]$stigsettings.syslogCertStrict.Values)
         ## Checking to see if current setting exists
         If($asetting = $vmhost | Get-AdvancedSetting -Name $name -ErrorAction Stop){
           If($asetting.value -eq $value){
@@ -3543,71 +3543,7 @@ Try{
     Else {
       ForEach($vmhost in $vmhosts){
         $name = $defaultsettings.syslogCertStrict.Keys
-        $value = [string]$defaultsettings.syslogCertStrict.Values
-        ## Checking to see if current setting exists
-        If($asetting = $vmhost | Get-AdvancedSetting -Name $name -ErrorAction Stop){
-          If($asetting.value -eq $value){
-            Write-Message -Level "PASS" -Message "Setting $name is already configured correctly to $value on Host: $($vmhost.name)."
-            $unchangedcount++
-          }
-          Else{
-            Write-Message -Level "CHANGED" -Message "Setting $name was incorrectly set to $($asetting.value) on Host: $($vmhost.name). Configuring value to $value."
-            $asetting | Set-AdvancedSetting -Value $value -Confirm:$false -ErrorAction Stop
-            $changedcount++
-          }
-        }
-        Else{
-          Write-Message -Level "CHANGED" -Message "Setting $name does not exist on Host: $($vmhost.name). Creating setting and configuring value to $value."
-          $vmhost | New-AdvancedSetting -Name $name -Value $value -Confirm:$false -ErrorAction Stop
-          $changedcount++
-        }
-      }      
-    }
-  }
-  Else{
-    Write-Message -Level "SKIPPED" -Message "Skipping disabled rule. STIG ID: $STIGID Title: $Title"
-    $skipcount++
-  }
-}
-Catch{
-  Write-Message -Level "ERROR" -Message "Failed to remediate rule on $($vmhost.name). STIG ID:$STIGID Title: $Title"
-  Write-Message -Level "ERROR" -Message $_.Exception
-  $failedcount++
-}
-
-# VCFE-9X-000231 Syslog.global.auditRecord.storageEnable
-Try{
-	$STIGID = "VCFE-9X-000231"
-	$Title = "The ESX host must enable audit logging."
-  If($rulesenabled.VCFE9X000231){
-    Write-Message -Level "INFO" -Message "Remediating STIG ID: $STIGID with Title: $Title"
-    If($RevertToDefault -eq $false){
-      ForEach($vmhost in $vmhosts){
-        $name = $stigsettings.syslogAuditEnable.Keys
-        $value = [string]$stigsettings.syslogAuditEnable.Values
-        ## Checking to see if current setting exists
-        If($asetting = $vmhost | Get-AdvancedSetting -Name $name -ErrorAction Stop){
-          If($asetting.value -eq $value){
-            Write-Message -Level "PASS" -Message "Setting $name is already configured correctly to $value on Host: $($vmhost.name)."
-            $unchangedcount++
-          }
-          Else{
-            Write-Message -Level "CHANGED" -Message "Setting $name was incorrectly set to $($asetting.value) on Host: $($vmhost.name). Configuring value to $value."
-            $asetting | Set-AdvancedSetting -Value $value -Confirm:$false -ErrorAction Stop
-            $changedcount++
-          }
-        }
-        Else{
-          Write-Message -Level "CHANGED" -Message "Setting $name does not exist on Host: $($vmhost.name). Creating setting and configuring value to $value."
-          $vmhost | New-AdvancedSetting -Name $name -Value $value -Confirm:$false -ErrorAction Stop
-          $changedcount++
-        }
-      }
-    }
-    Else {
-      ForEach($vmhost in $vmhosts){
-        $name = $defaultsettings.syslogAuditEnable.Keys
-        $value = [string]$defaultsettings.syslogAuditEnable.Values
+        $value = [System.Convert]::ToBoolean([String]$defaultsettings.syslogCertStrict.Values)
         ## Checking to see if current setting exists
         If($asetting = $vmhost | Get-AdvancedSetting -Name $name -ErrorAction Stop){
           If($asetting.value -eq $value){
@@ -4222,7 +4158,7 @@ Try{
     If($RevertToDefault -eq $false){
       ForEach($vmhost in $vmhosts){
         $name = $stigsettings.syslogAuditEnable.Keys
-        $value = [string]$stigsettings.syslogAuditEnable.Values
+        $value = [System.Convert]::ToBoolean([String]$stigsettings.syslogAuditEnable.Values)
         ## Checking to see if current setting exists
         If($asetting = $vmhost | Get-AdvancedSetting -Name $name -ErrorAction Stop){
           If($asetting.value -eq $value){
@@ -4245,7 +4181,7 @@ Try{
     Else {
       ForEach($vmhost in $vmhosts){
         $name = $defaultsettings.syslogAuditEnable.Keys
-        $value = [string]$defaultsettings.syslogAuditEnable.Values
+        $value = [System.Convert]::ToBoolean([String]$defaultsettings.syslogAuditEnable.Values)
         ## Checking to see if current setting exists
         If($asetting = $vmhost | Get-AdvancedSetting -Name $name -ErrorAction Stop){
           If($asetting.value -eq $value){
