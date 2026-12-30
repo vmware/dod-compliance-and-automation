@@ -21,6 +21,7 @@
     Minimum Requirements
     
     VCF PowerCLI               : 9.0.0.0
+    VMware.vSphere.SsoAdmin    : 1.4.0
     VMware.VCF.STIG.Helpers    : 1.0.2
     Powershell                 : 5.1
     Powershell Core            : 7.3.4
@@ -205,7 +206,7 @@ Catch{
 
 # VCFA-9X-000017 SSO Max Failed Attempts/Interval
 Try{
-	$STIGID = "VCFA-9X-000004"
+	$STIGID = "VCFA-9X-000017"
 	$Title = "The VMware Cloud Foundation vCenter Server must enforce the limit of three consecutive invalid logon attempts by a user during a 15 minute time period."
   If($rulesenabled.VCFA9X000017){
     Write-Message -Level "INFO" -Message "Remediating STIG ID: $STIGID with Title: $Title"
@@ -368,7 +369,7 @@ Try{
          $ssopwpolicies.MinNumericCount -ne $stigsettings.ssoPwPolicyMinNumeric -or 
          $ssopwpolicies.MinSpecialCharCount -ne $stigsettings.ssoPwPolicyMinSpecial){
         Write-Message -Level "CHANGED" -Message "SSO password policy set incorrectly on vCenter: $vcenter."
-        $ssopwpolicies | Set-SsoPasswordPolicy -MinLength $stigsettings.ssoPwPolicyMinLength -MaxLength $stigsettings.ssoPwPolicyMaxLength -MinLowercaseCount $stigsettings.ssoPwPolicyMinLower -MinUppercaseCount $stigsettings.ssoPwPolicyMinUpper -MinNumericCount $stigsettings.ssoPwPolicyMinNumberic -MinSpecialCharCount $stigsettings.ssoPwPolicyMinSpecial | Out-Null
+        $ssopwpolicies | Set-SsoPasswordPolicy -MinLength $stigsettings.ssoPwPolicyMinLength -MaxLength $stigsettings.ssoPwPolicyMaxLength -MinLowercaseCount $stigsettings.ssoPwPolicyMinLower -MinUppercaseCount $stigsettings.ssoPwPolicyMinUpper -MinNumericCount $stigsettings.ssoPwPolicyMinNumeric -MinSpecialCharCount $stigsettings.ssoPwPolicyMinSpecial | Out-Null
         $changedcount++
       }Else{
         Write-Message -Level "PASS" -Message "SSO password policy set correctly on vCenter: $vcenter."
@@ -384,7 +385,7 @@ Try{
          $ssopwpolicies.MinNumericCount -ne $defaultsettings.ssoPwPolicyMinNumeric -or 
          $ssopwpolicies.MinSpecialCharCount -ne $defaultsettings.ssoPwPolicyMinSpecial){
         Write-Message -Level "CHANGED" -Message "SSO password policy set incorrectly on vCenter: $vcenter."
-        $ssopwpolicies | Set-SsoPasswordPolicy -MinLength $defaultsettings.ssoPwPolicyMinLength -MaxLength $defaultsettings.ssoPwPolicyMaxLength -MinLowercaseCount $defaultsettings.ssoPwPolicyMinLower -MinUppercaseCount $defaultsettings.ssoPwPolicyMinUpper -MinNumericCount $defaultsettings.ssoPwPolicyMinNumberic -MinSpecialCharCount $defaultsettings.ssoPwPolicyMinSpecial | Out-Null
+        $ssopwpolicies | Set-SsoPasswordPolicy -MinLength $defaultsettings.ssoPwPolicyMinLength -MaxLength $defaultsettings.ssoPwPolicyMaxLength -MinLowercaseCount $defaultsettings.ssoPwPolicyMinLower -MinUppercaseCount $defaultsettings.ssoPwPolicyMinUpper -MinNumericCount $defaultsettings.ssoPwPolicyMinNumeric -MinSpecialCharCount $defaultsettings.ssoPwPolicyMinSpecial | Out-Null
         $changedcount++
       }Else{
         Write-Message -Level "PASS" -Message "SSO password policy set correctly on vCenter: $vcenter."
@@ -1116,7 +1117,7 @@ Try{
               $spec = New-Object VMware.Vim.VMwareDVSConfigSpec
               $spec.configversion = $switchview.Config.ConfigVersion
               $spec.IpfixConfig = New-Object VMware.Vim.VMwareIpfixConfig
-              $spec.IpfixConfig.CollectorIpAddress = $envstigsettings.vcNetflowCollectorIp
+              $spec.IpfixConfig.CollectorIpAddress = $envstigsettings.netflowCollectorIp
               $spec.IpfixConfig.CollectorPort = "0"
               $spec.IpfixConfig.ObservationDomainId = "0"
               $spec.IpfixConfig.ActiveFlowTimeout = "60"
@@ -1176,7 +1177,7 @@ Try{
             $spec = New-Object VMware.Vim.VMwareDVSConfigSpec
             $spec.configversion = $switchview.Config.ConfigVersion
             $spec.IpfixConfig = New-Object VMware.Vim.VMwareIpfixConfig
-            $spec.IpfixConfig.CollectorIpAddress = $envstigsettings.vcNetflowCollectorIp
+            $spec.IpfixConfig.CollectorIpAddress = ""
             $spec.IpfixConfig.CollectorPort = "0"
             $spec.IpfixConfig.ObservationDomainId = "0"
             $spec.IpfixConfig.ActiveFlowTimeout = "60"
