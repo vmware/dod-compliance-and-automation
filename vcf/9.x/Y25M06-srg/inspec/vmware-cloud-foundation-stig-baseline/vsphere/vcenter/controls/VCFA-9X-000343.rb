@@ -57,7 +57,7 @@ control 'VCFA-9X-000343' do
   # Get all clusters with vSAN enabled
   clusters = powercli_command('Get-Cluster | Where-Object {$_.VsanEnabled -eq $true} | Sort-Object | Select-Object -ExpandProperty Name').stdout.gsub("\r\n", "\n").split("\n")
 
-  unless clusters.blank?
+  if !clusters.blank?
     clusters.each do |cluster|
       command = "$vsanclusterconf = Get-VsanView -Id VsanVcClusterConfigSystem-vsan-cluster-config-system; $vsanclusterconf.VsanClusterGetConfig((Get-Cluster -Name #{cluster}).ExtensionData.MoRef).DataInTransitEncryptionConfig | ConvertTo-Json -Depth 1 -WarningAction SilentlyContinue"
       result = powercli_command(command).stdout.strip
@@ -74,6 +74,11 @@ control 'VCFA-9X-000343' do
           its(['Enabled']) { should cmp 'true' }
         end
       end
+    end
+  else
+    impact 0.0
+    describe 'No clusters with vSAN enabled found. This is not applicable.' do
+      skip 'No clusters with vSAN enabled found. This is not applicable.'
     end
   end
 end

@@ -76,5 +76,10 @@ control 'VCFA-9X-000343' do
         end
       end
     end
+  else
+    impact 0.0
+    describe 'No clusters with vSAN enabled found. This is not applicable.' do
+      skip 'No clusters with vSAN enabled found. This is not applicable.'
+    end
   end
 end

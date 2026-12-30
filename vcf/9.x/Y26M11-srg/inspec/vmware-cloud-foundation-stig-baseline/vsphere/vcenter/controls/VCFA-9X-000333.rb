@@ -42,55 +42,74 @@ control 'VCFA-9X-000333' do
   vcenter_bashShellAdminUsers = input('vcenter_bashShellAdminUsers')
   vcenter_bashShellAdminGroups = input('vcenter_bashShellAdminGroups')
 
-  currentUsersCommand = 'Get-SsoGroup -Domain vsphere.local -Name SystemConfiguration.BashShellAdministrators | Get-SsoPersonUser | Select-Object -ExpandProperty Name'
-  currentUsers = powercli_command(currentUsersCommand).stdout.strip
-  if currentUsers.nil? || currentUsers.empty?
-    describe 'No users found in SystemConfiguration.BashShellAdministrators group.' do
-      subject { currentUsers }
-      if currentUsers.nil?
-        it { should be_nil }
-      else
-        it { should be_empty }
-      end
+  groupCommand = 'Get-SsoGroup -Domain vsphere.local -Name SystemConfiguration.BashShellAdministrators | Select-Object -ExpandProperty Name'
+  groupName = powercli_command(groupCommand).stdout.strip
+
+  if groupName.nil? || groupName.empty?
+    describe "No results returned from command: #{groupCommand} . Troubleshoot issue and rerun scan." do
+      skip "No results returned from command: #{groupCommand} . Troubleshoot issue and rerun scan."
     end
   else
-    # Convert currentUsers to array
-    currentUsers = currentUsers.gsub("\r\n", "\n").split("\n")
-    # Find vmware-applmgmtservice user and add to approved user array
-    applmgmtuser = currentUsers.grep(/vmware-applmgmtservice-*/)
-    unless applmgmtuser.nil? || applmgmtuser.empty?
-      vcenter_bashShellAdminUsers.push(applmgmtuser[0])
-    end
-    # Find SDDC Manager service account user and add to approved user array. Service account name is in the format svc-<SDDC Manager Name>-<vCenter Name>-<random string>. As of 9.0.1 this this be the only svc-* user in this group.
-    svcsddcuser = currentUsers.grep(/svc-{1}.*-{1}.*-{1}.*/)
-    unless svcsddcuser.nil? || svcsddcuser.empty?
-      vcenter_bashShellAdminUsers.push(svcsddcuser[0])
-    end
+    currentUsersCommand = 'Get-SsoGroup -Domain vsphere.local -Name SystemConfiguration.BashShellAdministrators | Get-SsoPersonUser | Select-Object -ExpandProperty Name'
+    currentUsersResult = powercli_command(currentUsersCommand)
+    currentUsers = currentUsersResult.stdout.strip
+    if currentUsers.nil? || currentUsers.empty?
+      describe 'Stderr should be empty or only contain the known "no users found" SSO exception' do
+        subject { currentUsersResult.stderr.to_s }
+        it { should match(/\A\s*\z|Idm client exception: null/) }
+      end
+      describe 'No users found in SystemConfiguration.BashShellAdministrators group.' do
+        subject { currentUsers }
+        if currentUsers.nil?
+          it { should be_nil }
+        else
+          it { should be_empty }
+        end
+      end
+    else
+      # Convert currentUsers to array
+      currentUsers = currentUsers.gsub("\r\n", "\n").split("\n")
+      # Find vmware-applmgmtservice user and add to approved user array
+      applmgmtuser = currentUsers.grep(/vmware-applmgmtservice-*/)
+      unless applmgmtuser.nil? || applmgmtuser.empty?
+        vcenter_bashShellAdminUsers.push(applmgmtuser[0])
+      end
+      # Find SDDC Manager service account user and add to approved user array. Service account name is in the format svc-<SDDC Manager Name>-<vCenter Name>-<random string>. As of 9.0.1 this this be the only svc-* user in this group.
+      svcsddcuser = currentUsers.grep(/svc-{1}.*-{1}.*-{1}.*/)
+      unless svcsddcuser.nil? || svcsddcuser.empty?
+        vcenter_bashShellAdminUsers.push(svcsddcuser[0])
+      end
 
-    currentUsers.each do |user|
-      describe "The user: #{user}" do
-        subject { user }
-        it { should be_in vcenter_bashShellAdminUsers }
+      currentUsers.each do |user|
+        describe "The user: #{user}" do
+          subject { user }
+          it { should be_in vcenter_bashShellAdminUsers }
+        end
       end
     end
-  end
 
-  currentGroupsCommand = 'Get-SsoGroup -Domain vsphere.local -Name SystemConfiguration.BashShellAdministrators | Get-SsoGroup | Select-Object -ExpandProperty Name'
-  currentGroups = powercli_command(currentGroupsCommand).stdout.strip
-  if currentGroups.nil? || currentGroups.empty?
-    describe 'No groups found in SystemConfiguration.BashShellAdministrators group. SystemConfiguration.BashShellAdministrators' do
-      subject { currentGroups }
-      if currentGroups.nil?
-        it { should be_nil }
-      else
-        it { should be_empty }
+    currentGroupsCommand = 'Get-SsoGroup -Domain vsphere.local -Name SystemConfiguration.BashShellAdministrators | Get-SsoGroup | Select-Object -ExpandProperty Name'
+    currentGroupsResult = powercli_command(currentGroupsCommand)
+    currentGroups = currentGroupsResult.stdout.strip
+    if currentGroups.nil? || currentGroups.empty?
+      describe 'Stderr should be empty or only contain the known "no groups found" SSO exception' do
+        subject { currentGroupsResult.stderr.to_s }
+        it { should match(/\A\s*\z|Idm client exception: null/) }
       end
-    end
-  else
-    currentGroups.gsub("\r\n", "\n").split("\n").each do |group|
-      describe "The group: #{group}" do
-        subject { group }
-        it { should be_in vcenter_bashShellAdminGroups }
+      describe 'No groups found in SystemConfiguration.BashShellAdministrators group. SystemConfiguration.BashShellAdministrators' do
+        subject { currentGroups }
+        if currentGroups.nil?
+          it { should be_nil }
+        else
+          it { should be_empty }
+        end
+      end
+    else
+      currentGroups.gsub("\r\n", "\n").split("\n").each do |group|
+        describe "The group: #{group}" do
+          subject { group }
+          it { should be_in vcenter_bashShellAdminGroups }
+        end
       end
     end
   end

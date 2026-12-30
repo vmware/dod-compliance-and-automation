@@ -3,6 +3,8 @@
 esx_vmhostName: ''
 esx_cluster: ''
 esx_allHosts: true
+# Set to true if ESX hosts are joined to Active Directory.
+esx_adJoined: false
 # Enter the environment specific time servers.
 esx_ntpServers:
   - 'time-a-g.nist.gov'
